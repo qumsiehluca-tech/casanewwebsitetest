@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Finance — Private capital for the real-estate operator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4F0E8;
+    --paper-2: #EAE4D7;
+    --paper-3: #DDD5C2;
+    --ink: #1A1614;
+    --ink-soft: #3D3530;
+    --mute: #7A6F65;
+    --rule: #BAB0A0;
+    --rule-soft: #D5CCB9;
+    --accent: #8B3A1F;
+    --accent-soft: #B5532E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body {
+    font-family: 'Inter', sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  .serif { font-family: 'Fraunces', serif; }
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  /* paper grain overlay */
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 100;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.5; mix-blend-mode: multiply;
+  }
+
+  /* ---- TOP RULE / DATE LINE ---- */
+  .topbar {
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .topbar-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 40px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .topbar .vol {  }
+  .topbar .right { display: flex; gap: 24px; }
+
+  /* ---- MASTHEAD ---- */
+  .masthead {
+    border-bottom: 1px solid var(--ink);
+    padding: 28px 0 24px;
+    position: relative;
+  }
+  .masthead-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 32px;
+  }
+  .masthead-left, .masthead-right {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mute);
+  }
+  .masthead-right { text-align: right; }
+  .masthead-right a { margin-left: 24px; color: var(--ink-soft); transition: color 0.15s; }
+  .masthead-right a:hover { color: var(--accent); }
+  .wordmark {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 6.5vw, 92px);
+    font-weight: 400;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.025em;
+    line-height: 0.9;
+    text-align: center;
+  }
+  .wordmark em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144;
+    color: var(--accent);
+    font-weight: 300;
+  }
+
+  /* ---- HERO / LEDE ---- */
+  .lede {
+    border-bottom: 1px solid var(--rule);
+    padding: 88px 0 96px;
+  }
+  .lede-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+  .lede-left .kicker {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .lede-left .kicker::before {
+    content: ''; width: 32px; height: 1px; background: var(--accent);
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(56px, 7vw, 108px);
+    font-weight: 350;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.035em;
+    line-height: 0.94;
+    color: var(--ink);
+    margin-bottom: 0;
+  }
+  h1 em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144;
+    color: var(--accent);
+    font-weight: 300;
+  }
+  h1 .small {
+    display: block;
+    font-size: 0.55em;
+    margin-top: 0.15em;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .lede-right {
+    padding-bottom: 8px;
+  }
+  .lede-right p {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    line-height: 1.45;
+    font-weight: 350;
+    font-variation-settings: "opsz" 36;
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+  .lede-right p:first-letter {
+    font-family: 'Fraunces', serif;
+    font-size: 4em;
+    float: left;
+    line-height: 0.85;
+    padding: 0.05em 0.12em 0 0;
+    font-weight: 400;
+    font-variation-settings: "opsz" 144;
+    color: var(--accent);
+  }
+  .actions {
+    display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 16px 28px;
+    border-radius: 0;
+    border: 1px solid var(--ink);
+    cursor: pointer; transition: all 0.2s;
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { color: var(--paper); }
+  .micro {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  /* ---- INDEX ---- */
+  .index {
+    border-bottom: 1px solid var(--rule);
+    padding: 56px 0;
+  }
+  .index-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .index-title {
+    font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--mute);
+  }
+  .index-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  .index-item {
+    border-top: 1px solid var(--ink);
+    padding-top: 16px;
+  }
+  .index-item .num {
+    font-family: 'Fraunces', serif;
+    font-size: 11px; letter-spacing: 0.08em; color: var(--mute);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .index-item h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 400;
+    font-variation-settings: "opsz" 36;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  /* ---- FIGURES / NUMBERS SECTION ---- */
+  .figures {
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 1px solid var(--ink);
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .figures::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.92 0 0 0 0 0.85 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n2)'/%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+  .figures-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+  }
+  .figures-head {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    margin-bottom: 96px;
+    align-items: end;
+  }
+  .figures-head .label {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--paper-3); margin-bottom: 24px;
+  }
+  .figures-head h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 350;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    color: var(--paper);
+  }
+  .figures-head h2 em { font-style: italic; color: var(--accent-soft); font-weight: 300; }
+  .figures-head p {
+    font-family: 'Fraunces', serif;
+    font-size: 19px; line-height: 1.5;
+    color: var(--paper-2);
+    font-weight: 350;
+    font-variation-settings: "opsz" 36;
+    max-width: 480px;
+  }
+  .fig-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--ink-soft);
+  }
+  .fig {
+    padding: 48px 32px 48px 0;
+    border-right: 1px solid var(--ink-soft);
+    padding-left: 32px;
+  }
+  .fig:first-child { padding-left: 0; }
+  .fig:last-child { border-right: none; padding-right: 0; }
+  .fig-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--paper-3);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .fig-num {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(56px, 7vw, 96px);
+    font-weight: 350;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    color: var(--paper);
+    display: flex; align-items: baseline; gap: 4px;
+  }
+  .fig-num .unit {
+    font-size: 0.4em;
+    color: var(--paper-3);
+    font-style: italic;
+    font-weight: 300;
+  }
+  .fig-foot {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mute); margin-top: 16px;
+  }
+
+  /* ---- PRODUCTS / COLLECTION ---- */
+  .collection {
+    border-bottom: 1px solid var(--rule);
+    padding: 120px 0;
+  }
+  .collection-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 40px;
+  }
+  .collection-head {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px;
+    margin-bottom: 96px;
+    align-items: end;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .collection-head .label {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 16px; color: var(--accent);
+  }
+  .collection-head .label .num {
+    font-variant-numeric: oldstyle-nums;
+    margin-right: 8px;
+  }
+  .collection-head h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 6vw, 88px);
+    font-weight: 350;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.03em;
+    line-height: 0.94;
+  }
+  .collection-head h2 em { font-style: italic; color: var(--accent); font-weight: 300; }
+  .articles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+  }
+  .article {
+    background: var(--paper);
+    padding: 56px 48px;
+    transition: background 0.25s;
+    cursor: pointer;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 32px;
+  }
+  .article:hover { background: var(--paper-2); }
+  .article-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .article-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent);
+    font-variant-numeric: oldstyle-nums;
+  }
+  .article-tag {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mute);
+  }
+  .article-body h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    font-weight: 400;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .article-body h3 em { font-style: italic; color: var(--accent); }
+  .article-body p {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    font-weight: 400;
+    font-variation-settings: "opsz" 24;
+    max-width: 420px;
+  }
+  .article-specs {
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .article-spec {
+    font-family: 'Inter', sans-serif;
+  }
+  .article-spec .lbl {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mute); margin-bottom: 6px;
+  }
+  .article-spec .v {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    font-variation-settings: "opsz" 36;
+    color: var(--ink);
+    font-variant-numeric: oldstyle-nums;
+  }
+  .article-spec .v em { font-style: italic; color: var(--accent); }
+
+  /* ---- ESSAY / ABOUT ---- */
+  .essay {
+    border-bottom: 1px solid var(--rule);
+    padding: 120px 0;
+    background: var(--paper-2);
+  }
+  .essay-inner {
+    max-width: 980px; margin: 0 auto;
+    padding: 0 40px;
+  }
+  .essay-label {
+    text-align: center;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 32px;
+  }
+  .essay-title {
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(44px, 5.5vw, 80px);
+    font-weight: 350;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 64px;
+  }
+  .essay-title em { font-style: italic; color: var(--accent); font-weight: 300; }
+  .essay-body {
+    font-family: 'Fraunces', serif;
+    font-size: 21px; line-height: 1.6;
+    color: var(--ink-soft);
+    font-weight: 400;
+    font-variation-settings: "opsz" 24;
+    column-count: 2;
+    column-gap: 64px;
+  }
+  .essay-body p { margin-bottom: 24px; break-inside: avoid; }
+  .essay-body p:first-child::first-letter {
+    font-family: 'Fraunces', serif;
+    font-size: 5em;
+    float: left;
+    line-height: 0.85;
+    padding: 0.04em 0.1em 0 0;
+    font-weight: 400;
+    font-variation-settings: "opsz" 144;
+    color: var(--accent);
+  }
+  .essay-sig {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--mute);
+    text-align: center;
+    font-size: 15px;
+  }
+
+  /* ---- METHOD / PROCESS (3 steps) ---- */
+  .method {
+    padding: 120px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .method-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 40px;
+  }
+  .method-head {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px;
+    margin-bottom: 96px;
+    align-items: end;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .method-head .label {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 16px; color: var(--accent);
+  }
+  .method-head .label .num { margin-right: 8px; font-variant-numeric: oldstyle-nums; }
+  .method-head h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 6vw, 88px);
+    font-weight: 350;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.03em;
+    line-height: 0.94;
+  }
+  .method-head h2 em { font-style: italic; color: var(--accent); font-weight: 300; }
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+  .step {
+    padding: 0 48px 0 0;
+    border-right: 1px solid var(--rule);
+    padding-left: 48px;
+  }
+  .step:first-child { padding-left: 0; }
+  .step:last-child { border-right: none; padding-right: 0; }
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    font-variant-numeric: oldstyle-nums;
+  }
+  .step-time {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mute); margin-bottom: 24px;
+  }
+  .step h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 400;
+    font-variation-settings: "opsz" 72;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .step h3 em { font-style: italic; color: var(--accent); }
+  .step p {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    font-weight: 400;
+    font-variation-settings: "opsz" 24;
+  }
+
+  /* ---- INVITATION / BIG CTA ---- */
+  .invite {
+    padding: 160px 0;
+    border-bottom: 1px solid var(--ink);
+    text-align: center;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  .invite::before, .invite::after {
+    content: ''; position: absolute; top: 50%;
+    width: 120px; height: 1px; background: var(--ink);
+    transform: translateY(-50%);
+  }
+  .invite::before { left: 40px; }
+  .invite::after { right: 40px; }
+  .invite-inner {
+    max-width: 900px; margin: 0 auto;
+    padding: 0 40px;
+  }
+  .invite .ornament {
+    font-family: 'Fraunces', serif;
+    color: var(--accent);
+    font-size: 24px;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+  .invite h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(56px, 8vw, 124px);
+    font-weight: 350;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.035em;
+    line-height: 0.94;
+    margin-bottom: 40px;
+  }
+  .invite h2 em { font-style: italic; color: var(--accent); font-weight: 300; }
+  .invite p {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    font-weight: 400;
+    font-variation-settings: "opsz" 36;
+    max-width: 600px; margin: 0 auto 48px;
+  }
+  .invite .actions { justify-content: center; }
+
+  /* ---- COLOPHON / FOOTER ---- */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 96px 0 32px;
+  }
+  .foot-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 40px;
+  }
+  .foot-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 64px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid var(--ink-soft);
+    margin-bottom: 48px;
+  }
+  .foot-brand .wm {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 400;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+    line-height: 0.9;
+  }
+  .foot-brand .wm em { font-style: italic; color: var(--accent-soft); }
+  .foot-brand p {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    color: var(--paper-2);
+    line-height: 1.55;
+    max-width: 320px;
+    font-weight: 350;
+    font-variation-settings: "opsz" 24;
+  }
+  .foot-col h4 {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--paper-3); margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .foot-col a {
+    display: block; padding: 6px 0;
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    color: var(--paper-2);
+    font-weight: 400;
+    font-variation-settings: "opsz" 24;
+    transition: color 0.15s;
+  }
+  .foot-col a:hover { color: var(--accent-soft); font-style: italic; }
+  .foot-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mute);
+  }
+  .foot-bottom em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    text-transform: none;
+    font-size: 13px;
+    letter-spacing: 0;
+    color: var(--paper-3);
+  }
+
+  @media (max-width: 1024px) {
+    .lede-inner, .figures-head, .collection-head, .method-head, .index-inner { grid-template-columns: 1fr; gap: 48px; }
+    .articles { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 48px; }
+    .step { border-right: none; padding: 0; padding-bottom: 48px; border-bottom: 1px solid var(--rule); }
+    .step:last-child { border-bottom: none; padding-bottom: 0; }
+    .fig-grid { grid-template-columns: 1fr 1fr; }
+    .fig { border-right: none; padding: 32px 0; border-bottom: 1px solid var(--ink-soft); }
+    .essay-body { column-count: 1; }
+    .foot-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .index-list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .topbar-inner, .masthead-inner, .lede-inner, .figures-inner, .collection-inner, .essay-inner, .method-inner, .invite-inner, .foot-inner, .index-inner { padding-left: 24px; padding-right: 24px; }
+    .lede, .figures, .collection, .essay, .method, .invite { padding: 64px 0; }
+    .article { padding: 36px 28px; }
+    .masthead-left { display: none; }
+    .masthead-inner { grid-template-columns: 1fr auto; }
+    .invite::before, .invite::after { display: none; }
+    .article-specs { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .foot-top { grid-template-columns: 1fr; }
+    .topbar .right { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="vol">Vol. XX · No. 04 · 2026 / Issued from Boca Raton</div>
+    <div class="right">
+      <span>(561) 556 · 4457</span>
+      <span>contact@casa.finance</span>
+    </div>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-left">Est. 2006</div>
+    <h1 class="wordmark">Casa <em>Finance</em></h1>
+    <div class="masthead-right">
+      <a href="#products">Products</a>
+      <a href="#process">Method</a>
+      <a href="#about">House</a>
+      <a href="#apply">Apply</a>
+    </div>
+  </div>
+</header>
+
+<!-- LEDE / HERO -->
+<section class="lede">
+  <div class="lede-inner">
+    <div class="lede-left">
+      <div class="kicker">A private lending house, since 2006</div>
+      <h1>
+        Private<br>
+        capital<br>
+        for the<br>
+        <em>operator.</em>
+        <span class="small">Real-estate lending, considered.</span>
+      </h1>
+    </div>
+    <div class="lede-right">
+      <p>For twenty years and roughly eight hundred million dollars, Casa Finance has written private real-estate loans for investors who measure success not in promises, but in closings.</p>
+      <div class="actions">
+        <a href="#apply" class="btn btn-primary">Begin an application</a>
+        <a href="#products" class="btn">Review the products</a>
+      </div>
+      <div class="micro" style="margin-top: 24px;">Direct lender · In-house underwriting · Five minutes</div>
+    </div>
+  </div>
+</section>
+
+<!-- INDEX -->
+<section class="index">
+  <div class="index-inner">
+    <div class="index-title">In this issue</div>
+    <div class="index-list">
+      <div class="index-item">
+        <div class="num"><em>I.</em> Figures</div>
+        <h3>Twenty years, measured.</h3>
+      </div>
+      <div class="index-item">
+        <div class="num"><em>II.</em> Capital</div>
+        <h3>Four loan products for the active investor.</h3>
+      </div>
+      <div class="index-item">
+        <div class="num"><em>III.</em> Method</div>
+        <h3>From conversation to wire, in three movements.</h3>
+      </div>
+      <div class="index-item">
+        <div class="num"><em>IV.</em> House</div>
+        <h3>On why we lend the way we do.</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIGURES -->
+<section class="figures" id="figures">
+  <div class="figures-inner">
+    <div class="figures-head">
+      <div>
+        <div class="label">I · Figures</div>
+        <h2>Twenty years,<br><em>measured.</em></h2>
+      </div>
+      <p>A track record is not a story you tell. It is something accumulated, one closing at a time, over decades. Below: ours.</p>
+    </div>
+    <div class="fig-grid">
+      <div class="fig">
+        <div class="fig-label">Originated</div>
+        <div class="fig-num">$800<span class="unit">M+</span></div>
+        <div class="fig-foot">Across all products</div>
+      </div>
+      <div class="fig">
+        <div class="fig-label">In the market</div>
+        <div class="fig-num">20<span class="unit">yrs</span></div>
+        <div class="fig-foot">Since 2006</div>
+      </div>
+      <div class="fig">
+        <div class="fig-label">Active in</div>
+        <div class="fig-num">35</div>
+        <div class="fig-foot">United States</div>
+      </div>
+      <div class="fig">
+        <div class="fig-label">Median close</div>
+        <div class="fig-num">7<span class="unit">days</span></div>
+        <div class="fig-foot">Application to wire</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION / PRODUCTS -->
+<section class="collection" id="products">
+  <div class="collection-inner">
+    <div class="collection-head">
+      <div class="label"><span class="num">II.</span>Capital</div>
+      <h2>Four products,<br>each <em>considered</em>.</h2>
+    </div>
+
+    <div class="articles">
+      <article class="article">
+        <div class="article-top">
+          <div class="article-num"><em>No. 01</em></div>
+          <div class="article-tag">Acquire &amp; Renovate</div>
+        </div>
+        <div class="article-body">
+          <h3>Fix &amp; <em>Flip.</em></h3>
+          <p>For operators executing the renovation playbook on single-family through four-unit properties. Up to ninety percent loan-to-cost and one hundred percent of rehab.</p>
+        </div>
+        <div class="article-specs">
+          <div class="article-spec">
+            <div class="lbl">Range</div>
+            <div class="v">$100K – 3.5M</div>
+          </div>
+          <div class="article-spec">
+            <div class="lbl">From</div>
+            <div class="v"><em>8.5%</em></div>
+          </div>
+          <div class="article-spec">
+            <div class="lbl">ARV LTV</div>
+            <div class="v">to 75%</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="article">
+        <div class="article-top">
+          <div class="article-num"><em>No. 02</em></div>
+          <div class="article-tag">Build From Land</div>
+        </div>
+        <div class="article-body">
+          <h3>Ground <em>Up.</em></h3>
+          <p>Construction financing for builders and developer-operators on SFR through four-unit ground-up projects. Draws structured around your schedule.</p>
+        </div>
+        <div class="article-specs">
+          <div class="article-spec">
+            <div class="lbl">Range</div>
+            <div class="v">$100K – 4M</div>
+          </div>
+          <div class="article-spec">
+            <div class="lbl">From</div>
+            <div class="v"><em>9.0%</em></div>
+          </div>
+          <div class="article-spec">
+            <div class="lbl">LTC</div>
+            <div class="v">85%</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="article">
+        <div class="article-top">
+          <div class="article-num"><em>No. 03</em></div>
+          <div class="article-tag">Time-Sensitive Close</div>
+        </div>
+        <div class="article-body">
+          <h3><em>Bridge.</em></h3>
+          <p>Short-term capital for the deal that cannot wait — acquisition, refinance, cash-out. SFR through twenty-four units. No prepayment penalty.</p>
+        </div>
+        <div class="article-specs">
+          <div class="article-spec">
+            <div class="lbl">Range</div>
+            <div class="v">$100K – 5M</div>
+          </div>
+          <div class="article-spec">
+            <div class="lbl">From</div>
+            <div class="v"><em>8.5%</em></div>
+          </div>
+          <div class="article-spec">
+            <div class="lbl">Purchase</div>
+            <div class="v">75% LTV</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="article">
+        <div class="article-top">
+          <div class="article-num"><em>No. 04</em></div>
+          <div class="article-tag">Hold &amp; Scale</div>
+        </div>
+        <div class="article-body">
+          <h3>DSCR <em>Rental.</em></h3>
+          <p>Long-term financing qualified on the property's own cash flow — not your tax returns. Built for portfolio operators with growth ahead of them.</p>
+        </div>
+        <div class="article-specs">
+          <div class="article-spec">
+            <div class="lbl">Range</div>
+            <div class="v">$100K – 5M</div>
+          </div>
+          <div class="article-spec">
+            <div class="lbl">From</div>
+            <div class="v"><em>5.75%</em></div>
+          </div>
+          <div class="article-spec">
+            <div class="lbl">Term</div>
+            <div class="v">30 yr</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="method" id="process">
+  <div class="method-inner">
+    <div class="method-head">
+      <div class="label"><span class="num">III.</span>Method</div>
+      <h2>From file<br>to <em>wire</em>, in three.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num"><em>I.</em></div>
+        <div class="step-time">Day One</div>
+        <h3>The <em>conversation.</em></h3>
+        <p>Tell us the property, the strategy, the timeline. We take it in. There is no chatbot, no soft-credit pull, no waiting for a loan officer to return your call next Tuesday.</p>
+      </div>
+      <div class="step">
+        <div class="step-num"><em>II.</em></div>
+        <div class="step-time">Days One – Three</div>
+        <h3>The <em>terms.</em></h3>
+        <p>A short application, the basics on paper, and our underwriters — in-house, the same desk every time — return a decision and a term sheet. Usually within twenty-four hours.</p>
+      </div>
+      <div class="step">
+        <div class="step-num"><em>III.</em></div>
+        <div class="step-time">Days Four – Ten</div>
+        <h3>The <em>wire.</em></h3>
+        <p>Funds released in time to honor your contract. Most of our business comes from operators on their third, fourth, tenth deal with the house. There is a reason.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESSAY / ABOUT -->
+<section class="essay" id="about">
+  <div class="essay-inner">
+    <div class="essay-label">IV · From the house</div>
+    <h2 class="essay-title">Why we lend<br>the <em>way we do.</em></h2>
+    <div class="essay-body">
+      <p>Most lenders treat the loan as the product. We treat the relationship as the product, and the loan as evidence. The first deal we close with you is, in some sense, a sample. The fourth, fifth, tenth are the actual offering.</p>
+      <p>This is why we underwrite in-house, decide in-house, and answer the phone ourselves. It is also why we keep our terms simple: from eight and a half on a fix-and-flip, no prepayment penalty, draws scheduled around your job — not ours.</p>
+      <p>An active real-estate investor has three scarce resources: capital, time, and certainty. Conventional banks are excellent at the first and dreadful at the other two. Hard-money brokers reverse the problem. We have spent twenty years trying to be excellent at all three.</p>
+      <p>If we are right for you, you will know it on the first call. If we are not, we will say so — and we may know somebody who is. Either way, the answer arrives the same day.</p>
+    </div>
+    <div class="essay-sig">— Casa Finance, Boca Raton</div>
+  </div>
+</section>
+
+<!-- INVITATION -->
+<section class="invite" id="apply">
+  <div class="invite-inner">
+    <div class="ornament">❦</div>
+    <h2>Send us<br>the <em>deal.</em></h2>
+    <p>Five minutes. No credit pull. A real number, from a real underwriter, by the end of the next business day.</p>
+    <div class="actions">
+      <a href="#" class="btn btn-primary">Begin an application</a>
+      <a href="tel:5615564457" class="btn">Or call (561) 556 · 4457</a>
+    </div>
+  </div>
+</section>
+
+<!-- COLOPHON / FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="wm">Casa <em>Finance</em></div>
+        <p>A private real-estate lending house. Direct lender. In-house underwriting. Twenty years of considered capital, deployed across thirty-five states.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Capital</h4>
+        <a href="#">Fix &amp; Flip</a>
+        <a href="#">Ground Up</a>
+        <a href="#">Bridge</a>
+        <a href="#">DSCR Rental</a>
+      </div>
+      <div class="foot-col">
+        <h4>House</h4>
+        <a href="#">About</a>
+        <a href="#">Team</a>
+        <a href="#">Brokers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="foot-col">
+        <h4>Correspondence</h4>
+        <a href="tel:5615564457">(561) 556 · 4457</a>
+        <a href="mailto:contact@casa.finance">contact@casa.finance</a>
+        <a href="#">6001 Broken Sound Pkwy,<br>Suite 610, Boca Raton, FL</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Casa Finance LLC · NMLS [License #]</div>
+      <em>Issued from Boca Raton, Florida.</em>
+      <div><a href="#">Terms</a> &nbsp;·&nbsp; <a href="#">Privacy</a></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
